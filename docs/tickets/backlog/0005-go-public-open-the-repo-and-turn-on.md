@@ -9,12 +9,12 @@ created: 2027-01-01
 
 ## Problem
 
-What is wrong or missing, and who notices.
+People can only play by downloading the file.
 
 ## Done when
 
-A check someone can run or look at.
+Anyone can open the play link on a phone, and the repo is public.
 
 ## Notes
 
-Links, findings, dead ends.
+Waits for the owner's yes. Steps: [go-public](../../guides/go-public.md).

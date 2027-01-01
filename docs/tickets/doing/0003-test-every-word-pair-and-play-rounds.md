@@ -9,12 +9,12 @@ created: 2027-01-01
 
 ## Problem
 
-What is wrong or missing, and who notices.
+A mistake in one word pair (a missing field, a word used twice) would only show up in the middle of a game.
 
 ## Done when
 
-A check someone can run or look at.
+`npm test` checks all pairs and plays games in every level to both endings.
 
-## Notes
+## Outcome (2027-01-01)
 
-Links, findings, dead ends.
+11 tests in `test/game.test.js`, all passing. Checked that they fail when a pair loses a field and when a word is used twice.

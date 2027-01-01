@@ -9,12 +9,12 @@ created: 2027-01-01
 
 ## Problem
 
-What is wrong or missing, and who notices.
+Nobody outside can tell what the game is, how to add words, or what they may do with it.
 
 ## Done when
 
-A check someone can run or look at.
+README covers what it is, how to play, how to run it and how to add pairs, Vietnamese first; LICENSE is MIT.
 
-## Notes
+## Outcome (2027-01-01)
 
-Links, findings, dead ends.
+Both written. The play link is added when Pages is on (#0005).

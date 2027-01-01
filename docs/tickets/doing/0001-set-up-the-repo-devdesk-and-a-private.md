@@ -9,12 +9,8 @@ created: 2027-01-01
 
 ## Problem
 
-What is wrong or missing, and who notices.
+The game had no repo, so there was no history, no tickets and no place for other people to help.
 
 ## Done when
 
-A check someone can run or look at.
-
-## Notes
-
-Links, findings, dead ends.
+The folder has git, docs and a ticket board, and local `main` equals the private GitHub repo.

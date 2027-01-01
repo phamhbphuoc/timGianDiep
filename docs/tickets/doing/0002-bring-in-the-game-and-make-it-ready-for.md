@@ -9,12 +9,12 @@ created: 2027-01-01
 
 ## Problem
 
-What is wrong or missing, and who notices.
+The game was a published page only, with a meta tag that is of no use outside it.
 
 ## Done when
 
-A check someone can run or look at.
+`index.html` is in the repo, still one file, with nothing private in it and no `claude:search` tag.
 
-## Notes
+## Outcome (2027-01-01)
 
-Links, findings, dead ends.
+The page is the published one minus that tag. A scan for names, emails, keys, local addresses and network calls found nothing. The only outside address is Google Fonts.

@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tìm gián điệp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#c8102e,#3b0a14);--card:light-dark(#fff,#21151a);--ink:light-dark(#1d1012,#f6ece8);--soft:light-dark(#6b5257,#c9b3b6);
+--yel:#ffcd00;--yelink:#2a1d00;--line:light-dark(#f0dfe1,#3a2a2f);--chip:light-dark(#fff4e0,#33232a);--ok:light-dark(#1d7a46,#62d18f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3,.big{font-family:"Baloo 2","Be Vietnam Pro",system-ui,sans-serif;line-height:1.05;margin:0}
+main{max-width:560px;margin:0 auto;padding:16px 16px 40px}
+header{display:flex;align-items:center;gap:12px;color:#fff;padding:8px 2px 16px}
+header svg{width:72px;height:72px;flex:none}
+header h1{font-size:40px;font-weight:800}
+header p{margin:2px 0 0;opacity:.9;font-size:15px}
+.box{background:var(--card);border-radius:22px;padding:20px;box-shadow:0 6px 0 rgba(0,0,0,.18);margin-bottom:14px}
+.box h2{font-size:26px;font-weight:800;margin-bottom:10px}
+label{font-weight:600;display:block;margin:14px 0 6px}
+input[type=text]{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:transparent;color:var(--ink)}
+input:focus,button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+button{font:inherit;font-weight:600;cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:10px 16px;background:var(--chip);color:var(--ink)}
+button.main{background:var(--yel);color:var(--yelink);font-family:"Baloo 2",sans-serif;font-size:22px;font-weight:800;width:100%;min-height:60px;box-shadow:0 4px 0 #b38f00}
+button.main:active{transform:translateY(2px);box-shadow:0 2px 0 #b38f00}
+button.ghost{background:transparent;border:2px solid var(--line)}
+button:disabled{opacity:.45}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1 1 auto}
+.step{display:flex;align-items:center;gap:12px}
+.step button{width:52px;flex:none;font-size:24px}
+.step b{font-family:"Baloo 2";font-size:34px;min-width:2ch;text-align:center}
+.names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.lv{display:grid;gap:8px}
+.lv button{text-align:start;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center;padding:12px;border:2px solid transparent}
+.lv button[aria-pressed=true]{border-color:var(--yel);background:light-dark(#fff8d6,#3a2f12)}
+.lv .e{grid-row:span 2;font-size:34px;line-height:1}
+.lv small{color:var(--soft);font-weight:400;font-size:14px}
+.tog{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:12px}
+.tog input{width:26px;height:26px;flex:none;accent-color:#c8102e}
+.muted{color:var(--soft);font-size:14px}
+.center{text-align:center}
+.pass{min-height:62vh;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.pass .big{font-size:48px;font-weight:800;overflow-wrap:anywhere}
+.pic{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:min(42vw,190px);line-height:1.15;letter-spacing:-.05em}
+.pic.two{font-size:min(30vw,140px)}
+.word{font-family:"Baloo 2";font-size:44px;font-weight:800;margin:6px 0 4px;overflow-wrap:anywhere}
+.kid .word{font-size:30px;color:var(--soft)}
+.spytag{display:inline-block;background:#1d1012;color:var(--yel);border-radius:999px;padding:4px 14px;font-weight:600}
+.order{list-style:none;padding:0;margin:12px 0;display:grid;gap:6px}
+.order li{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--chip)}
+.order li.now{background:var(--yel);color:var(--yelink);font-weight:600}
+.order li.out{opacity:.45;text-decoration:line-through}
+.order i{font-style:normal;font-family:"Baloo 2";font-weight:800;width:1.6em;text-align:center}
+.clock{font-family:"Baloo 2";font-size:64px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
+.clock.end{color:#c8102e}
+.vote{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.vote button{min-height:64px;font-size:18px}
+.vote button.sel{background:var(--yel);color:var(--yelink)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;text-align:center}
+.duo>div{background:var(--chip);border-radius:16px;padding:12px 6px}
+.duo .pic{font-size:min(20vw,90px)}
+.duo .word{font-size:24px}
+.who{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.who span{background:#1d1012;color:var(--yel);padding:4px 12px;border-radius:999px;font-weight:600}
+.banner{font-size:38px;font-weight:800;text-align:center;margin:4px 0 12px}
+.help{color:#fff;font-size:15px}
+.help summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.help ol{padding-inline-start:1.2em;margin:4px 0}
+.err{color:#c8102e;font-weight:600;min-height:1.5em;margin:8px 0 0}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pop .25s ease-out}@keyframes pop{from{transform:scale(.9);opacity:0}}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<svg viewBox="0 0 80 80" aria-hidden="true">
+<path d="M34 16c-6-9-12-11-16-10M46 16c6-9 12-11 16-10" stroke="#2a1600" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<g stroke="#2a1600" stroke-width="2.5" stroke-linecap="round"><path d="M20 44l-10-4M20 52l-11 2M22 60l-9 7M60 44l10-4M60 52l11 2M58 60l9 7"/></g>
+<ellipse cx="40" cy="54" rx="20" ry="22" fill="#8a4b1f"/><path d="M40 33v42" stroke="#5c2f10" stroke-width="2"/>
+<circle cx="40" cy="30" r="13" fill="#a35d2a"/>
+<path d="M22 24h36l-4-3H26z" fill="#1d1012"/><path d="M28 21c0-9 24-9 24 0z" fill="#1d1012"/><path d="M28 19h24v2H28z" fill="#ffcd00"/>
+<rect x="28" y="27" width="10" height="6" rx="3" fill="#1d1012"/><rect x="42" y="27" width="10" height="6" rx="3" fill="#1d1012"/><path d="M38 29h4" stroke="#1d1012" stroke-width="2"/>
+<circle cx="64" cy="66" r="7" fill="#fff" fill-opacity=".5" stroke="#ffcd00" stroke-width="3"/><path d="M59 71l-6 6" stroke="#ffcd00" stroke-width="4" stroke-linecap="round"/>
+</svg>
+<div><h1>Tìm gián điệp</h1><p>Ai đang giữ từ khác? Cả nhóm dùng chung một điện thoại.</p></div>
+</header>
+<div id="app"></div>
+<details class="help"><summary>Cách chơi</summary>
+<ol>
+<li>Nhập số người và tên. Chọn độ khó.</li>
+<li>Lần lượt chuyền máy. Mỗi người xem thẻ của mình (hình và từ), nhớ rồi giấu đi.</li>
+<li>Gián điệp nhận một từ gần giống nhưng khác. Không ai biết mình là gián điệp, trừ khi bật tùy chọn báo cho gián điệp.</li>
+<li>Theo thứ tự, mỗi người nói một câu gợi ý về từ của mình, đừng nói thẳng từ đó.</li>
+<li>Sau một hoặc vài vòng, cả nhóm bỏ phiếu loại một người. Loại hết gián điệp thì dân thắng. Nếu gián điệp còn lại bằng số dân thì gián điệp thắng.</li>
+</ol></details>
+</main>
+<script>
+{
+const LEVELS=[
+{id:'kid',e:'🧸',name:'Bé chưa biết chữ',d:'Hình to, rõ, khác nhau. Bé chỉ cần nhìn hình là biết.',p:`con chó|🐶|con mèo|🐱
+con gà|🐔|con vịt|🦆
+con cá|🐟|con tôm|🦐
+con heo|🐷|con bò|🐮
+con voi|🐘|con hươu cao cổ|🦒
+con khỉ|🐵|con gấu|🐻
+con thỏ|🐰|con chuột|🐭
+con sư tử|🦁|con hổ|🐯
+con bướm|🦋|con ong|🐝
+con ếch|🐸|con rùa|🐢
+con rắn|🐍|con cá sấu|🐊
+con ngựa|🐴|con ngựa vằn|🦓
+chim cánh cụt|🐧|con cú|🦉
+con bạch tuộc|🐙|con cua|🦀
+cá voi|🐳|cá heo|🐬
+con kiến|🐜|con bọ rùa|🐞
+con ốc sên|🐌|con sâu|🐛
+khủng long|🦖|con rồng|🐉
+quả táo|🍎|quả cam|🍊
+quả chuối|🍌|quả dưa hấu|🍉
+quả nho|🍇|quả dâu tây|🍓
+quả dứa|🍍|quả dừa|🥥
+quả xoài|🥭|quả lê|🍐
+cà rốt|🥕|bắp ngô|🌽
+cà chua|🍅|quả ớt|🌶️
+cây kem|🍦|bánh kem|🎂
+cái kẹo|🍬|sô-cô-la|🍫
+bánh mì|🥖|bánh quy|🍪
+quả trứng|🥚|ly sữa|🥛
+ô tô|🚗|xe buýt|🚌
+xe đạp|🚲|xe máy|🛵
+máy bay|✈️|tàu hỏa|🚂
+tàu thủy|🚢|thuyền buồm|⛵
+xe cứu hỏa|🚒|xe cứu thương|🚑
+mặt trời|☀️|mặt trăng|🌙
+ngôi sao|⭐|cầu vồng|🌈
+quả bóng|⚽|bóng bay|🎈
+gấu bông|🧸|con diều|🪁
+cái trống|🥁|đàn ghi-ta|🎸
+cái ô|☂️|cái mũ|🧢
+đôi giày|👟|đôi tất|🧦
+cái áo|👕|cái quần|👖
+bông hoa|🌸|cái cây|🌳
+ngôi nhà|🏠|lâu đài|🏰
+cái kéo|✂️|bút chì|✏️
+đồng hồ|⏰|điện thoại|📱
+cuốn sách|📖|cặp sách|🎒
+bàn chải đánh răng|🪥|xà phòng|🧼`},
+{id:'easy',e:'🙂',name:'Dễ',d:'Đồ vật, con vật, món ăn quen thuộc. Hai từ cùng nhóm nhưng dễ phân biệt.',p:`cà phê|☕|trà sữa|🧋
+bãi biển|🏖️|hồ bơi|🏊
+bác sĩ|🩺|nha sĩ|🦷
+trường học|🏫|bệnh viện|🏥
+tivi|📺|máy tính|💻
+điện thoại|📱|máy ảnh|📷
+cái giường|🛏️|cái ghế|🪑
+đá bóng|⚽|bóng rổ|🏀
+đạp xe|🚴|chạy bộ|🏃
+gà rán|🍗|pizza|🍕
+mì tôm|🍜|cơm chiên|🍳🍚
+hamburger|🍔|xúc xích|🌭
+kem|🍨|đá bào|🍧
+hộp sữa|🧃|nước ngọt|🥤
+Giáng sinh|🎄|Halloween|🎃
+ông già Noel|🎅|người tuyết|⛄
+máy bay|✈️|trực thăng|🚁
+tàu hỏa|🚆|tàu điện ngầm|🚇
+taxi|🚕|xe tải|🚚
+ngọn núi|⛰️|núi lửa|🌋
+khu rừng|🌳🌲|sa mạc|🏜️
+pháo hoa|🎆|đèn lồng|🏮
+đàn ghi-ta|🎸|đàn piano|🎹
+cái trống|🥁|cái kèn|🎺
+hát karaoke|🎤|nghe nhạc|🎧
+nồi lẩu|🍲|đồ nướng|🍖
+cái ô|☂️|áo mưa|🧥
+kính cận|👓|kính râm|🕶️
+đồng hồ đeo tay|⌚|đồng hồ báo thức|⏰
+chiếc nhẫn|💍|vương miện|👑
+son môi|💄|sơn móng tay|💅
+khu vui chơi|🎡|rạp xiếc|🎪
+rạp chiếu phim|🍿|nhà hát|🎭
+siêu thị|🛒|cửa hàng tiện lợi|🏪
+ngân hàng|🏦|bưu điện|🏣
+công an|👮|lính cứu hỏa|🧯
+quả bơ|🥑|quả kiwi|🥝
+dưa leo|🥒|bông cải xanh|🥦
+khoai tây|🥔|khoai lang|🍠
+củ tỏi|🧄|củ hành|🧅
+đậu phộng|🥜|hạt dẻ|🌰
+con muỗi|🦟|con ruồi|🪰
+con gián|🪳|con kiến|🐜
+cá mập|🦈|cá voi|🐳
+con cáo|🦊|con sói|🐺
+đại bàng|🦅|con vẹt|🦜
+con công|🦚|hồng hạc|🦩`},
+{id:'mid',e:'🤔',name:'Vừa',d:'Món ăn, dịp lễ, đồ dùng của người Việt. Hai từ khá gần nhau, phải gợi ý khéo.',p:`phở|🍜|bún bò Huế|🌶️🍜
+bánh xèo|🥞|bánh tráng nướng|🍕
+gỏi cuốn|🌯|nem nướng|🍢
+cơm tấm|🍚🥩|cơm gà|🍚🍗
+xôi|🍙|cháo|🥣
+bánh flan|🍮|sữa chua|🥣🍓
+bia|🍺|rượu vang|🍷
+trà đá|🍵🧊|nước mía|🎋🥤
+Tết Nguyên Đán|🧧|Tết Trung thu|🥮
+áo dài|👘|áo bà ba|👚
+nón lá|👒|mũ bảo hiểm|⛑️
+xe ôm|🛵|xích lô|🛺
+quả chanh|🍋|quả quýt|🍊
+dưa lưới|🍈|dưa hấu|🍉
+đám cưới|💒|đám hỏi|💍
+đi chợ|🥬🧺|đi siêu thị|🛒
+đi học|🎒|đi làm|💼
+cầu lông|🏸|quần vợt|🎾
+đá cầu|🪶|bóng chuyền|🏐
+nhảy dây|🪢|trốn tìm|🙈
+thả diều|🪁|chơi yo-yo|🪀
+quạt điện|🌀|máy lạnh|❄️
+nồi cơm điện|🍚|nồi chiên không dầu|🍟
+con trâu|🐃|con bò|🐄
+con dê|🐐|con cừu|🐑
+gà trống|🐓|gà mái|🐔
+con chuột|🐀|con sóc|🐿️
+con dơi|🦇|con cú|🦉
+hoa hồng|🌹|hoa tulip|🌷
+hoa hướng dương|🌻|hoa cúc|🌼
+cây tre|🎋|cây dừa|🌴
+tôm hùm|🦞|con cua|🦀
+con mực|🦑|bạch tuộc|🐙
+cơn bão|⛈️|lũ lụt|🌊
+tivi|📺|máy chiếu|📽️
+chụp ảnh|📷|quay video|📹
+cắm trại|⛺|dã ngoại|🧺🥪
+con nghêu|🐚|con hàu|🦪
+gà rán|🍗|vịt quay|🦆`},
+{id:'hard',e:'😈',name:'Khó',d:'Rất giống nhau: món ăn ba miền, địa danh, nghề nghiệp. Dành cho người lớn thích đấu trí.',p:`bánh chưng|🍃🟩|bánh tét|🍃🟢
+hoa đào|🌸|hoa mai|🌼
+phở bò|🍜🐮|phở gà|🍜🐔
+cà phê sữa đá|☕🧊|bạc xỉu|🥛☕
+nước mắm|🐟🍶|nước tương|🌱🍶
+mì Quảng|🍜🥜|cao lầu|🍜🥬
+bún chả|🍖🥢|bún thịt nướng|🍢🥗
+hủ tiếu|🍜🦐|mì vằn thắn|🥟🍜
+bún riêu|🍜🦀|bún mắm|🍜🐟
+bánh mì thịt|🥖🥩|bánh mì chảo|🍳🥖
+xôi gấc|🍙🔴|xôi đậu xanh|🍙🟡
+chè thái|🍧🍈|chè ba màu|🍧🌈
+trà sữa|🧋|trà đào|🍑🍵
+sinh tố bơ|🥑🥤|kem bơ|🥑🍨
+cháo lòng|🥣🐷|cháo gà|🥣🐔
+heo quay|🐷🔥|thịt kho trứng|🍖🥚
+cá kho tộ|🐟🍲|canh chua|🍲🍅
+Đà Lạt|🌲🍓|Sa Pa|⛰️🌾
+Hội An|🏮|Huế|🏯
+vịnh Hạ Long|⛰️🛶|Phú Quốc|🏝️
+Đà Nẵng|🌉🐉|Nha Trang|🏖️🎡
+Hồ Gươm|🐢|Hồ Tây|🌅
+giáo viên|📚|giảng viên đại học|🎓
+bác sĩ|🩺|dược sĩ|💊
+công an|👮|bảo vệ|💂
+đầu bếp|🍳🔥|phục vụ bàn|🍽️
+ca sĩ|🎤|diễn viên|🎬
+xe buýt|🚌|xe khách|🚍
+xe ôm|🛵|xe ôm công nghệ|🛵📱
+lì xì|🧧|phong bì mừng cưới|💌
+ngủ trưa|😴|ngủ nướng|🛌
+leo núi|🧗|đi bộ đường dài|🥾
+mưa phùn|🌦️|mưa rào|🌧️
+mất điện|🕯️|mất nước|🚱`}];
+const parse=s=>s.trim().split('\n').map(l=>{const[a,ea,b,eb]=l.split('|');return{a,ea,b,eb}});
+LEVELS.forEach(l=>l.pairs=parse(l.p));
+
+// Keep only pairs whose pictures this phone can draw
+const EMO='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+let cv,cx,tofu;
+const shot=s=>{cx.clearRect(0,0,32,32);cx.fillText(s,16,17);const d=cx.getImageData(0,0,32,32).data;let h=0,n=0;for(let i=3;i<d.length;i+=4){if(d[i]>40){n++;h=(h*31+i+d[i-3]*7+d[i-1])>>>0}}return n?n+':'+h:''};
+const segs=s=>{try{return[...new Intl.Segmenter('vi',{granularity:'grapheme'}).segment(s)].map(x=>x.segment)}catch(e){return Array.from(s).filter(c=>c!=='️')}};
+const drawable=s=>{if(!cx)return true;return segs(s).every(g=>{const r=shot(g);return r&&r!==tofu})};
+try{cv=document.createElement('canvas');cv.width=cv.height=32;cx=cv.getContext('2d',{willReadFrequently:true});cx.font='26px '+EMO;cx.textAlign='center';cx.textBaseline='middle';tofu=shot('\u{1FAFF}');if(shot('🐶')===tofu||!shot('🐶'))cx=null}catch(e){cx=null}
+LEVELS.forEach(l=>{const good=l.pairs.filter(p=>drawable(p.ea)&&drawable(p.eb));l.use=good.length>=l.pairs.length*0.6?good:l.pairs});
+
+const store={get(k,d){try{const v=localStorage.getItem('gd_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('gd_'+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+let S=Object.assign({n:4,names:[],level:'easy',spies:1,tell:false,mins:2},store.get('set',{}));
+let G=null,tick=null;
+const app=document.getElementById('app');
+const maxSpies=n=>n>=10?3:n>=6?2:1;
+const lv=()=>LEVELS.find(l=>l.id===S.level)||LEVELS[1];
+const nameOf=i=>(S.names[i]||'').trim()||'Người '+(i+1);
+const save=()=>store.set('set',S);
+
+function pickPair(){
+  const L=lv(),used=store.get('used_'+L.id,[]);
+  let free=L.use.map((p,i)=>i).filter(i=>!used.includes(i));
+  if(!free.length){free=L.use.map((p,i)=>i);store.set('used_'+L.id,[])}
+  const i=free[Math.random()*free.length|0];
+  store.set('used_'+L.id,(free.length===L.use.length?[]:used).concat(i));
+  const p=L.use[i];
+  return Math.random()<.5?{dan:{w:p.a,e:p.ea},gd:{w:p.b,e:p.eb}}:{dan:{w:p.b,e:p.eb},gd:{w:p.a,e:p.ea}};
+}
+
+function setup(){
+  stop();G=null;
+  S.spies=Math.min(S.spies,maxSpies(S.n));
+  app.innerHTML=`<section class="box pop">
+<h2>Ván mới</h2>
+<label>Số người chơi</label>
+<div class="step"><button id="minus" aria-label="Bớt một người">−</button><b id="cnt">${S.n}</b><button id="plus" aria-label="Thêm một người">+</button><span class="muted">từ 3 đến 15 người</span></div>
+<label>Tên người chơi</label>
+<div class="names">${Array.from({length:S.n},(_,i)=>`<input type="text" data-i="${i}" maxlength="16" placeholder="Người ${i+1}" value="${esc(S.names[i]||'')}" aria-label="Tên người ${i+1}">`).join('')}</div>
+<label>Độ khó</label>
+<div class="lv">${LEVELS.map(l=>`<button data-lv="${l.id}" aria-pressed="${l.id===S.level}"><span class="e pic" style="font-size:34px">${l.e}</span><span>${l.name} <small>· ${l.use.length} cặp</small></span><small>${l.d}</small></button>`).join('')}</div>
+<label>Số gián điệp</label>
+<div class="step"><button id="sm" aria-label="Bớt gián điệp">−</button><b id="spy">${S.spies}</b><button id="sp" aria-label="Thêm gián điệp">+</button><span class="muted">tối đa ${maxSpies(S.n)} với ${S.n} người</span></div>
+<label>Thời gian mỗi vòng nói</label>
+<div class="step"><button id="tm" aria-label="Bớt một phút">−</button><b id="min">${S.mins}</b><button id="tp" aria-label="Thêm một phút">+</button><span class="muted">phút</span></div>
+<div class="tog"><span>Báo cho gián điệp biết mình là gián điệp</span><input type="checkbox" id="tell" ${S.tell?'checked':''}></div>
+<p class="err" id="err"></p>
+<button class="main" id="go">Chia thẻ</button>
+</section>`;
+  const $=id=>document.getElementById(id);
+  const names=()=>app.querySelectorAll('.names input').forEach(x=>S.names[+x.dataset.i]=x.value);
+  app.querySelectorAll('.names input').forEach(x=>x.oninput=()=>{S.names[+x.dataset.i]=x.value;save()});
+  $('minus').onclick=()=>{names();if(S.n>3){S.n--;save();setup()}};
+  $('plus').onclick=()=>{names();if(S.n<15){S.n++;save();setup()}};
+  $('sm').onclick=()=>{names();if(S.spies>1){S.spies--;save();setup()}};
+  $('sp').onclick=()=>{names();if(S.spies<maxSpies(S.n)){S.spies++;save();setup()}};
+  $('tm').onclick=()=>{names();if(S.mins>1){S.mins--;save();setup()}};
+  $('tp').onclick=()=>{names();if(S.mins<10){S.mins++;save();setup()}};
+  $('tell').onchange=e=>{S.tell=e.target.checked;save()};
+  app.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{names();S.level=b.dataset.lv;save();setup()});
+  $('go').onclick=()=>{
+    names();
+    const list=Array.from({length:S.n},(_,i)=>nameOf(i).toLowerCase());
+    if(new Set(list).size<list.length){$('err').textContent='Có hai người trùng tên, đổi một chút để dễ bỏ phiếu nhé.';return}
+    save();start();
+  };
+}
+
+function start(){
+  const pair=pickPair(),idx=shuffle([...Array(S.n).keys()]),spy=new Set(idx.slice(0,S.spies));
+  G={pair,players:Array.from({length:S.n},(_,i)=>({name:nameOf(i),spy:spy.has(i),out:false})),turn:0,round:1,speaker:0,order:[],level:S.level};
+  pass();
+}
+
+function pass(){
+  const p=G.players[G.turn];
+  app.innerHTML=`<section class="box pass center pop">
+<p class="muted">Thẻ ${G.turn+1} / ${G.players.length}</p>
+<p>Đưa máy cho</p><p class="big">${esc(p.name)}</p>
+<p class="muted">Những người khác nhìn đi chỗ khác nhé.</p>
+<button class="main" id="see">Mình là ${esc(p.name)}, xem thẻ</button></section>`;
+  document.getElementById('see').onclick=card;
+}
+
+function cardHTML(c){return `<div class="pic${segs(c.e).length>1?' two':''}" role="img" aria-label="${esc(c.w)}">${c.e}</div><p class="word">${esc(c.w)}</p>`}
+
+function card(){
+  const p=G.players[G.turn],c=p.spy?G.pair.gd:G.pair.dan,kid=G.level==='kid';
+  app.innerHTML=`<section class="box pass center pop${kid?' kid':''}">
+<p class="muted">Thẻ của ${esc(p.name)}</p>
+${cardHTML(c)}
+${p.spy&&S.tell?'<p><span class="spytag">Bạn là gián điệp</span></p><p class="muted">Từ của mọi người gần giống từ này. Hãy nói khéo để không lộ.</p>':''}
+${kid?'<button class="ghost" id="say" hidden>Nghe đọc từ (áp máy sát tai)</button>':''}
+<button class="main" id="hide">Đã nhớ, giấu thẻ</button></section>`;
+  if(kid)speakBtn(c.w);
+  document.getElementById('hide').onclick=()=>{try{speechSynthesis.cancel()}catch(e){}G.turn++;if(G.turn<G.players.length)pass();else{G.order=rotate();G.speaker=0;play()}};
+}
+
+function speakBtn(w){
+  const b=document.getElementById('say');if(!b||!('speechSynthesis' in window))return;
+  const show=()=>{const v=speechSynthesis.getVoices().find(v=>/^vi/i.test(v.lang));if(v){b.hidden=false;b.onclick=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w);u.voice=v;u.lang=v.lang;u.volume=.6;speechSynthesis.speak(u)}catch(e){}}}};
+  show();speechSynthesis.onvoiceschanged=show;
+}
+
+function rotate(){
+  const alive=G.players.map((p,i)=>i).filter(i=>!G.players[i].out),s=Math.random()*alive.length|0;
+  return alive.slice(s).concat(alive.slice(0,s));
+}
+
+function play(){
+  const cur=G.order[G.speaker],done=G.speaker>=G.order.length;
+  app.innerHTML=`<section class="box pop">
+<h2>Vòng ${G.round}: mỗi người một gợi ý</h2>
+<p class="muted">Nói một câu về từ của mình, đừng nói thẳng từ đó. ${G.level==='kid'?'Bé có thể tả màu, tiếng kêu, hoặc làm động tác.':''}</p>
+<div class="clock" id="clk">${fmt(G.left??S.mins*60)}</div>
+<div class="row"><button id="tg">${tick?'Tạm dừng':'Bắt đầu đếm giờ'}</button><button class="ghost" id="rs">Đặt lại giờ</button></div>
+<ol class="order">${G.order.map((i,k)=>`<li class="${k===G.speaker?'now':''}"><i>${k+1}</i>${esc(G.players[i].name)}${k===G.speaker?' · đang nói':''}</li>`).join('')}</ol>
+${done?`<p class="center"><b>Mọi người đã nói xong vòng ${G.round}.</b></p>`:`<button class="main" id="next">${esc(G.players[cur].name)} nói xong</button>`}
+<div class="row" style="margin-top:10px"><button class="ghost" id="more">Nói thêm một vòng</button><button ${done?'class="main"':''} id="vote">Bỏ phiếu</button></div>
+</section>`;
+  const $=id=>document.getElementById(id);
+  $('tg').onclick=()=>{tick?stop():run();play()};
+  $('rs').onclick=()=>{stop();G.left=S.mins*60;play()};
+  if(!done)$('next').onclick=()=>{G.speaker++;play()};
+  $('more').onclick=()=>{G.round++;G.order=rotate();G.speaker=0;G.left=S.mins*60;stop();play()};
+  $('vote').onclick=()=>{stop();vote()};
+}
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function run(){if(G.left==null)G.left=S.mins*60;tick=setInterval(()=>{G.left=Math.max(0,G.left-1);const c=document.getElementById('clk');if(c){c.textContent=G.left?fmt(G.left):'Hết giờ!';c.classList.toggle('end',!G.left)}if(!G.left){stop();try{navigator.vibrate&&navigator.vibrate([300,100,300])}catch(e){}const t=document.getElementById('tg');if(t)t.textContent='Bắt đầu đếm giờ'}},1000)}
+function stop(){clearInterval(tick);tick=null}
+
+function vote(sel){
+  const alive=G.players.map((p,i)=>i).filter(i=>!G.players[i].out);
+  app.innerHTML=`<section class="box pop">
+<h2>Ai là gián điệp?</h2>
+<p class="muted">Đếm 1, 2, 3 rồi mọi người cùng chỉ tay vào một người. Chạm vào người bị chỉ nhiều nhất.</p>
+<div class="vote">${alive.map(i=>`<button data-p="${i}" class="${sel===i?'sel':''}">${esc(G.players[i].name)}</button>`).join('')}</div>
+${sel!=null?`<p class="center" style="margin:14px 0 8px">Loại <b>${esc(G.players[sel].name)}</b> và lật thẻ?</p><button class="main" id="ok">Lật thẻ ${esc(G.players[sel].name)}</button>`:''}
+<div class="row" style="margin-top:10px"><button class="ghost" id="back">Hòa phiếu, nói thêm một vòng</button></div>
+</section>`;
+  app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>vote(+b.dataset.p));
+  document.getElementById('back').onclick=()=>{G.round++;G.order=rotate();G.speaker=0;G.left=S.mins*60;play()};
+  if(sel!=null)document.getElementById('ok').onclick=()=>reveal(sel);
+}
+
+function reveal(i){
+  const p=G.players[i];p.out=true;
+  const spiesLeft=G.players.filter(x=>x.spy&&!x.out).length,danLeft=G.players.filter(x=>!x.spy&&!x.out).length;
+  const end=spiesLeft===0?'dan':spiesLeft>=danLeft?'gd':null;
+  const c=p.spy?G.pair.gd:G.pair.dan;
+  app.innerHTML=`<section class="box center pop">
+<p class="banner">${p.spy?'Bắt được gián điệp!':'Nhầm rồi, đó là dân thường'}</p>
+<p><b>${esc(p.name)}</b> giữ thẻ:</p>
+<div style="margin:6px auto 12px">${cardHTML(c)}</div>
+${end?'':`<p class="muted">${p.spy?'Vẫn còn '+spiesLeft+' gián điệp ẩn nấp.':'Gián điệp vẫn còn trong nhóm.'} Chơi tiếp với ${spiesLeft+danLeft} người.</p>`}
+<button class="main" id="go">${end?'Xem kết quả':'Chơi tiếp vòng sau'}</button></section>`;
+  document.getElementById('go').onclick=()=>{if(end)finish(end);else{G.round++;G.order=rotate();G.speaker=0;G.left=S.mins*60;play()}};
+}
+
+function finish(w){
+  const spies=G.players.filter(p=>p.spy).map(p=>`<span>${esc(p.name)}</span>`).join('');
+  app.innerHTML=`<section class="box pop">
+<p class="banner">${w==='dan'?'Dân thường thắng!':'Gián điệp thắng!'}</p>
+<div class="duo"><div><p class="muted">Từ của dân</p>${cardHTML(G.pair.dan)}</div><div><p class="muted">Từ của gián điệp</p>${cardHTML(G.pair.gd)}</div></div>
+<p class="center" style="margin:14px 0 0">Gián điệp là</p><div class="who">${spies}</div>
+<div style="display:grid;gap:10px;margin-top:18px"><button class="main" id="again">Ván mới, cùng người chơi</button><button class="ghost" id="edit">Đổi người chơi hoặc độ khó</button></div>
+</section>`;
+  document.getElementById('again').onclick=start;
+  document.getElementById('edit').onclick=setup;
+}
+
+setup();
+}
+</script>
+</body>
+</html>
