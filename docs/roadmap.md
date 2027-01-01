@@ -13,4 +13,4 @@ Last reviewed 2027-01-01.
 
 ## Later
 
-- [#0005 Go public: open the repo and turn on GitHub Pages](tickets/backlog/0005-go-public-open-the-repo-and-turn-on.md) (waits for the owner's yes)
+- [#0005 Go public: open the repo and turn on GitHub Pages](tickets/doing/0005-go-public-open-the-repo-and-turn-on.md) (waits for the owner's yes)
