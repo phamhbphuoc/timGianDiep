@@ -7,5 +7,6 @@ Last reviewed 2027-01-01.
 ## Next
 
 - [#0001 Set up the repo, devdesk and a private GitHub remote](tickets/backlog/0001-set-up-the-repo-devdesk-and-a-private.md)
+- [#0002 Bring in the game and make it ready for open source](tickets/backlog/0002-bring-in-the-game-and-make-it-ready-for.md)
 
 ## Later
