@@ -4,6 +4,8 @@
 
 ## Tiếng Việt
 
+**▶ Chơi ngay: <https://phamhbphuoc.github.io/timGianDiep/>**
+
 Trò chơi nhóm cho 3 đến 15 người, cả nhóm dùng chung **một điện thoại**. Mọi người nhận cùng một từ và hình, riêng gián điệp
 nhận một từ gần giống. Nghe gợi ý của nhau rồi tìm xem ai đang giữ từ khác.
 
@@ -48,6 +50,8 @@ npm test
 Bạn có cặp từ hay? Mở issue hoặc gửi pull request nhé.
 
 ## English
+
+**▶ Play now: <https://phamhbphuoc.github.io/timGianDiep/>**
 
 A Vietnamese party game for 3 to 15 people sharing **one phone**, in the style of Undercover. Everyone gets the same word and
 picture, except the spy, who gets a similar one. Listen to each other's clues and find who holds the different word.

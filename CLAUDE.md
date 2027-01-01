@@ -14,8 +14,10 @@ A Vietnamese pass-the-phone spy party game (like Undercover), for families and f
 
 ## Hard rules
 
-- **Nothing goes public without the owner's yes:** not the repo, not GitHub Pages.
-- **Write every file, ticket and commit as if it were public**, because the history becomes public with the repo: no names of
+- **The repo is public and every push to `main` goes live** at <https://phamhbphuoc.github.io/timGianDiep/> within minutes. Run
+  `npm test` before pushing.
+- Commit with the GitHub no-reply address (`git config user.email` in this repo), never a private one.
+- **Every file, ticket and commit is public**, the history too: no names of
   players, no other projects, no keys or private details.
 - One static file that works offline. Google Fonts is the only outside request, and the game must work without it. No tracking,
   no server, no paid API.
