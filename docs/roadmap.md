@@ -9,5 +9,6 @@ Last reviewed 2027-01-01.
 - [#0001 Set up the repo, devdesk and a private GitHub remote](tickets/backlog/0001-set-up-the-repo-devdesk-and-a-private.md)
 - [#0002 Bring in the game and make it ready for open source](tickets/backlog/0002-bring-in-the-game-and-make-it-ready-for.md)
 - [#0003 Test every word pair and play rounds headless](tickets/backlog/0003-test-every-word-pair-and-play-rounds.md)
+- [#0004 README in Vietnamese and English, MIT license](tickets/backlog/0004-readme-in-vietnamese-and-english-mit.md)
 
 ## Later
