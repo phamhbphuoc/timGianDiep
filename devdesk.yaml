@@ -1,0 +1,8 @@
+# devdesk settings for this project (see `devdesk serve`).
+name: Tìm gián điệp
+port: 8816
+# Links shown in devdesk's top bar, e.g.
+#   - {name: Dashboard, url: "http://127.0.0.1:8790/"}
+apps: []
+# Commit each change made from the board (only the files it changed; never pushes).
+commit: true
